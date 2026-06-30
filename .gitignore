@@ -1,10 +1,33 @@
-*.pdf
-*.json
-!scripts/*.json
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+
+# Generated reports (may contain sensitive portfolio data)
+TRADE-*.md
+TRADE-*.pdf
+*.pdf
+
+# OS files
 .DS_Store
-node_modules/
-/trade_data.json
-/TRADE-*.md
-/TRADE-*.pdf
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Temporary files
+/tmp/
+*.tmp

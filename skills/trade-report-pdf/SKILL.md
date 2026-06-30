@@ -210,9 +210,13 @@ Compile all extracted data into a single JSON structure:
 Write the compiled JSON to a temporary file:
 
 ```bash
-cat > /tmp/trade_report_data.json << 'JSONEOF'
+# Use mktemp to create a secure temporary file (avoids predictable paths
+# and symlink attacks in world-writable /tmp)
+TMP_JSON=$(mktemp /tmp/trade_report_XXXXXX.json)
+cat > "$TMP_JSON" << 'JSONEOF'
 {...the compiled JSON...}
 JSONEOF
+chmod 600 "$TMP_JSON"
 ```
 
 ### 4b: Run the PDF Generation Script
@@ -223,7 +227,7 @@ Execute the Python PDF generator:
 python3 ~/.claude/skills/trade/scripts/generate_trade_pdf.py
 ```
 
-The script reads from `/tmp/trade_report_data.json` and outputs `TRADE-REPORT.pdf` in the current directory.
+The script reads from `"$TMP_JSON"` and outputs `TRADE-REPORT.pdf` in the current directory.
 
 ### 4c: Handle Script Absence
 
@@ -240,7 +244,7 @@ mkdir -p ~/.claude/skills/trade/scripts
 ```
 
 Then write a Python script using **reportlab** (preferred) or **fpdf2** that:
-- Reads the JSON payload from `/tmp/trade_report_data.json`
+- Reads the JSON payload from a secure temporary file
 - Generates a professional multi-page PDF with:
   - Cover page with title, date, disclaimer
   - Executive summary page with key findings
@@ -348,7 +352,7 @@ For each analyzed stock:
 5. ALWAYS generate the executive summary by synthesizing across all available analyses
 6. If only one analysis file exists, still generate the PDF (single-stock report)
 7. ALWAYS handle the case where the Python script or dependencies are missing
-8. ALWAYS clean up temporary files (/tmp/trade_report_data.json) after generation
+8. ALWAYS clean up temporary files (remove `"$TMP_JSON"` with `rm -f "$TMP_JSON"`) after generation
 9. ALWAYS report the file size and location to the user
 10. If the PDF generation fails, show the error and suggest troubleshooting steps
 11. ALWAYS use the color scheme specified above for consistent branding
