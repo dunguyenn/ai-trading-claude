@@ -232,6 +232,13 @@ Run `/trade portfolio` for correlation analysis and rebalancing suggestions. Use
 curl -fsSL https://raw.githubusercontent.com/zubair-trabzada/ai-trading-claude/main/install.sh | bash
 ```
 
+> **Security Note:** Piping scripts directly into `bash` executes code without review. For a safer approach, download the script first, inspect it, and then run it:
+> ```bash
+> curl -fsSL https://raw.githubusercontent.com/zubair-trabzada/ai-trading-claude/main/install.sh -o install.sh
+> less install.sh   # review the script
+> bash install.sh
+> ```
+
 ### Manual Install
 
 ```bash
