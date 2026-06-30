@@ -685,7 +685,10 @@ def generate_report(data, output_path):
     elements.append(Paragraph(DISCLAIMER_TEXT, S["disclaimer"]))
 
     # Build PDF
-    doc.build(elements)
+    try:
+        doc.build(elements)
+    except Exception as e:
+        raise RuntimeError(f"PDF generation failed for {output_path}: {e}") from e
     return output_path
 
 
@@ -804,7 +807,11 @@ def main():
         # Demo mode
         data = get_demo_data()
         output = "TRADE-REPORT-sample.pdf"
-        generate_report(data, output)
+        try:
+            generate_report(data, output)
+        except Exception as e:
+            print(f"Error generating demo report: {e}", file=sys.stderr)
+            sys.exit(1)
         print(f"Sample report generated: {output}")
         return
 
@@ -812,10 +819,36 @@ def main():
     input_file = sys.argv[1]
     output_file = sys.argv[2] if len(sys.argv) > 2 else "TRADE-REPORT.pdf"
 
-    with open(input_file, "r") as f:
-        data = json.load(f)
+    if not os.path.isfile(input_file):
+        print(f"Error: Input file not found: {input_file}", file=sys.stderr)
+        sys.exit(1)
 
-    generate_report(data, output_file)
+    try:
+        with open(input_file, "r") as f:
+            data = json.load(f)
+    except json.JSONDecodeError as e:
+        print(f"Error: Invalid JSON in {input_file}: {e}", file=sys.stderr)
+        sys.exit(1)
+    except PermissionError:
+        print(f"Error: Permission denied reading {input_file}", file=sys.stderr)
+        sys.exit(1)
+    except OSError as e:
+        print(f"Error: Cannot read {input_file}: {e}", file=sys.stderr)
+        sys.exit(1)
+
+    if not isinstance(data, dict):
+        print(f"Error: Expected a JSON object in {input_file}, got {type(data).__name__}", file=sys.stderr)
+        sys.exit(1)
+
+    try:
+        generate_report(data, output_file)
+    except OSError as e:
+        print(f"Error: Cannot write report to {output_file}: {e}", file=sys.stderr)
+        sys.exit(1)
+    except Exception as e:
+        print(f"Error generating report: {e}", file=sys.stderr)
+        sys.exit(1)
+
     print(f"Report generated: {output_file}")
 
 

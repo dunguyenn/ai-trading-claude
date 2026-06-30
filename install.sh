@@ -45,11 +45,25 @@ if [ -z "${SCRIPT_DIR:-}" ] || [ ! -d "${SOURCE_DIR:-}" ]; then
     echo -e "${YELLOW}Cloning from GitHub...${NC}"
     TEMP_DIR=$(mktemp -d)
     if command -v git &>/dev/null; then
-        git clone --depth 1 "https://github.com/$GITHUB_REPO.git" "$TEMP_DIR/repo" 2>/dev/null
+        if ! git clone --depth 1 "https://github.com/$GITHUB_REPO.git" "$TEMP_DIR/repo"; then
+            echo -e "${RED}Error: Failed to clone repository from GitHub.${NC}"
+            echo "Check your network connection and try again."
+            rm -rf "$TEMP_DIR"
+            exit 1
+        fi
         SOURCE_DIR="$TEMP_DIR/repo"
     else
         echo -e "${RED}Error: git is required for remote installation.${NC}"
         echo "Install git or run install.sh from a local clone."
+        rm -rf "$TEMP_DIR"
+        exit 1
+    fi
+
+    # Validate that the cloned repo has the expected structure
+    if [ ! -d "$SOURCE_DIR/skills" ] || [ ! -d "$SOURCE_DIR/agents" ]; then
+        echo -e "${RED}Error: Cloned repository is missing expected directories (skills/, agents/).${NC}"
+        echo "The repository structure may have changed. Please report this issue."
+        rm -rf "$TEMP_DIR"
         exit 1
     fi
     echo -e "${GREEN}Cloned successfully.${NC}"
@@ -84,14 +98,22 @@ echo -e "  ${GREEN}✓${NC} Agents directory ready"
 # ---------------------------------------------------------------------------
 # Install main skill orchestrator
 # ---------------------------------------------------------------------------
+# Disable set -e for install loops so individual copy failures are reported
+# rather than causing an immediate exit with no diagnostic message.
+set +e
 echo -e "${BLUE}Installing skills...${NC}"
 
 INSTALL_COUNT=0
 
 if [ -f "$SOURCE_DIR/trade/SKILL.md" ]; then
-    cp "$SOURCE_DIR/trade/SKILL.md" "$SKILLS_DIR/trade/SKILL.md"
-    echo -e "  ${GREEN}✓${NC} trade (orchestrator)"
-    INSTALL_COUNT=$((INSTALL_COUNT + 1))
+    if cp "$SOURCE_DIR/trade/SKILL.md" "$SKILLS_DIR/trade/SKILL.md"; then
+        echo -e "  ${GREEN}✓${NC} trade (orchestrator)"
+        INSTALL_COUNT=$((INSTALL_COUNT + 1))
+    else
+        echo -e "  ${RED}✗${NC} trade (orchestrator) — failed to copy"
+    fi
+else
+    echo -e "  ${YELLOW}⚠${NC} trade (orchestrator) — source file not found"
 fi
 
 # ---------------------------------------------------------------------------
@@ -118,9 +140,12 @@ SKILLS=(
 for skill in "${SKILLS[@]}"; do
     if [ -f "$SOURCE_DIR/skills/$skill/SKILL.md" ]; then
         mkdir -p "$SKILLS_DIR/$skill"
-        cp "$SOURCE_DIR/skills/$skill/SKILL.md" "$SKILLS_DIR/$skill/SKILL.md"
-        echo -e "  ${GREEN}✓${NC} $skill"
-        INSTALL_COUNT=$((INSTALL_COUNT + 1))
+        if cp "$SOURCE_DIR/skills/$skill/SKILL.md" "$SKILLS_DIR/$skill/SKILL.md"; then
+            echo -e "  ${GREEN}✓${NC} $skill"
+            INSTALL_COUNT=$((INSTALL_COUNT + 1))
+        else
+            echo -e "  ${RED}✗${NC} $skill — failed to copy"
+        fi
     else
         echo -e "  ${YELLOW}⚠${NC} $skill (not found in source)"
     fi
@@ -142,9 +167,12 @@ AGENTS=(
 
 for agent in "${AGENTS[@]}"; do
     if [ -f "$SOURCE_DIR/agents/$agent.md" ]; then
-        cp "$SOURCE_DIR/agents/$agent.md" "$AGENTS_DIR/$agent.md"
-        echo -e "  ${GREEN}✓${NC} $agent"
-        AGENT_COUNT=$((AGENT_COUNT + 1))
+        if cp "$SOURCE_DIR/agents/$agent.md" "$AGENTS_DIR/$agent.md"; then
+            echo -e "  ${GREEN}✓${NC} $agent"
+            AGENT_COUNT=$((AGENT_COUNT + 1))
+        else
+            echo -e "  ${RED}✗${NC} $agent — failed to copy"
+        fi
     else
         echo -e "  ${YELLOW}⚠${NC} $agent (not found in source)"
     fi
@@ -158,11 +186,29 @@ echo -e "${BLUE}Installing scripts...${NC}"
 SCRIPT_COUNT=0
 for script in "$SOURCE_DIR"/scripts/*.py; do
     if [ -f "$script" ]; then
-        cp "$script" "$SKILLS_DIR/trade/scripts/"
-        echo -e "  ${GREEN}✓${NC} $(basename "$script")"
-        SCRIPT_COUNT=$((SCRIPT_COUNT + 1))
+        if cp "$script" "$SKILLS_DIR/trade/scripts/"; then
+            echo -e "  ${GREEN}✓${NC} $(basename "$script")"
+            SCRIPT_COUNT=$((SCRIPT_COUNT + 1))
+        else
+            echo -e "  ${RED}✗${NC} $(basename "$script") — failed to copy"
+        fi
     fi
 done
+
+if [ "$SCRIPT_COUNT" -eq 0 ]; then
+    echo -e "  ${YELLOW}⚠${NC} No Python scripts found in source"
+fi
+
+set -e
+
+# Verify that at least some components were installed successfully
+if [ "$INSTALL_COUNT" -eq 0 ] && [ "$AGENT_COUNT" -eq 0 ]; then
+    echo -e "${RED}Error: No skills or agents were installed. Installation failed.${NC}"
+    if [ -n "$TEMP_DIR" ] && [ -d "$TEMP_DIR" ]; then
+        rm -rf "$TEMP_DIR"
+    fi
+    exit 1
+fi
 
 # ---------------------------------------------------------------------------
 # Check Python dependencies
