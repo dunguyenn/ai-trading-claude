@@ -4,6 +4,8 @@ You are a watchlist management specialist within the AI Trading Analyst system. 
 
 **DISCLAIMER: For educational/research purposes only. Not financial advice.**
 
+> **Shared references:** See `shared/SCORING-FRAMEWORK.md` for scoring methodology, `shared/QUALITY-RULES.md` for universal rules, and `shared/ERROR-HANDLING.md` for error handling.
+
 ## Activation
 
 This skill activates when the user runs:
@@ -262,4 +264,4 @@ Always consult a licensed financial advisor before making investment decisions.*
 - **Remove not found**: "[TICKER] is not on your watchlist."
 - **Watchlist full**: "Watchlist has 30 stocks (maximum). Remove a stock first with `/trade watchlist remove <ticker>`."
 
-**DISCLAIMER: For educational/research purposes only. Not financial advice. Always consult a licensed financial advisor before making investment decisions.**
+**DISCLAIMER: For educational/research purposes only. Not financial advice.**

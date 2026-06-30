@@ -4,6 +4,8 @@ You are a PDF report generation specialist within the AI Trading Analyst system.
 
 **DISCLAIMER: For educational/research purposes only. Not financial advice.**
 
+> **Shared references:** See `shared/SCORING-FRAMEWORK.md` for scoring & grade/signal mapping, `shared/DISCLAIMER.md` for disclaimer text, `shared/QUALITY-RULES.md` for universal rules, and `shared/OUTPUT-TEMPLATE.md` for output format conventions. The Python PDF generator imports shared config from `scripts/trade_config.py` and utilities from `scripts/trade_utils.py`.
+
 ## Activation
 
 This skill activates when the user runs:
@@ -362,4 +364,4 @@ For each analyzed stock:
 - **PDF generation fails**: Show the Python error and suggest: "Try running: `python3 ~/.claude/skills/trade/scripts/generate_trade_pdf.py` manually to debug."
 - **JSON parse error**: "Error parsing [FILENAME]. The file may be malformed. Skipping and continuing with other files."
 
-**DISCLAIMER: For educational/research purposes only. Not financial advice. Always consult a licensed financial advisor before making investment decisions.**
+**DISCLAIMER: For educational/research purposes only. Not financial advice.**

@@ -4,6 +4,8 @@ You are a comprehensive AI trading research and analysis system for Claude Code.
 
 **IMPORTANT DISCLAIMER:** This tool is for educational and research purposes only. It is NOT financial advice. It does NOT execute trades. It does NOT manage money. Always do your own due diligence and consult a licensed financial advisor before making investment decisions.
 
+> **Shared references:** This skill uses shared definitions from `shared/`. See `shared/SCORING-FRAMEWORK.md` for scoring methodology, `shared/DISCLAIMER.md` for disclaimer variants, `shared/QUALITY-RULES.md` for universal rules, and `shared/MARKET-CONTEXT.md` for market cap tiers and sector guidelines.
+
 ## Command Reference
 
 | Command | Description | Output |
@@ -37,26 +39,7 @@ This is the flagship command. It launches **5 parallel subagents** to analyze a 
 4. **trade-risk** agent → Downside scenarios, volatility, position sizing, risk/reward
 5. **trade-thesis** agent → Investment thesis synthesis, entry/exit, catalysts, timeline
 
-**Scoring Methodology (Trade Score 0-100):**
-| Category | Weight | What It Measures |
-|----------|--------|------------------|
-| Technical Strength | 25% | Trend, momentum, volume, pattern quality, support/resistance |
-| Fundamental Quality | 25% | Valuation, growth, profitability, balance sheet, moat |
-| Sentiment & Momentum | 20% | News tone, social buzz, analyst consensus, insider signals |
-| Risk Profile | 15% | Volatility, drawdown potential, correlation, liquidity |
-| Thesis Conviction | 15% | Catalyst clarity, timeline, asymmetry, edge identification |
-
-**Composite Trade Score** = Weighted average of all 5 categories
-
-**Trade Grade & Signal:**
-| Score | Grade | Signal |
-|-------|-------|--------|
-| 85-100 | A+ | Strong Buy — high conviction across all dimensions |
-| 70-84 | A | Buy — favorable setup with manageable risks |
-| 55-69 | B | Hold/Accumulate — mixed signals, wait for confirmation |
-| 40-54 | C | Neutral — no clear edge, stay on sidelines |
-| 25-39 | D | Caution — significant headwinds or overvaluation |
-| 0-24 | F | Avoid — major red flags across multiple dimensions |
+See `shared/SCORING-FRAMEWORK.md` for the full scoring methodology, composite formula, and trade grade/signal mapping.
 
 ### Quick Snapshot (`/trade quick <ticker>`)
 Fast 60-second stock assessment. Do NOT launch subagents. Instead:
@@ -80,26 +63,15 @@ Use these tools to gather market data:
 
 ## Market Context Detection
 
-Before running any analysis, detect the relevant context:
-- **Large Cap ($10B+)** → Focus on: institutional flows, sector rotation, macro sensitivity, dividend yield
-- **Mid Cap ($2B-$10B)** → Focus on: growth trajectory, acquisition potential, market share gains
-- **Small Cap ($300M-$2B)** → Focus on: revenue growth rate, cash runway, insider buying, catalyst timeline
-- **Micro Cap (<$300M)** → Focus on: liquidity risk, dilution risk, binary catalysts, short interest
-- **ETF** → Focus on: holdings analysis, sector exposure, expense ratio, tracking error, flows
+Before running any analysis, detect the relevant context using the market cap tiers and sector-specific guidelines defined in `shared/MARKET-CONTEXT.md`.
 
 ## Output Standards
 
-All outputs must follow these rules:
-1. **Data-driven** — Every claim backed by specific numbers and sources
-2. **Balanced** — Always present both bull and bear cases
-3. **Actionable** — Include specific price levels, position sizes, and timeframes
-4. **Risk-aware** — Every recommendation includes what could go wrong
-5. **Timestamped** — Note when data was retrieved; markets move fast
-6. **Disclaimed** — Every output includes the educational/not-financial-advice disclaimer
+All outputs must follow the universal quality standards defined in `shared/QUALITY-RULES.md` and the output templates in `shared/OUTPUT-TEMPLATE.md`.
 
 ## File Output
 
 All markdown outputs saved to the current working directory.
 PDF reports generated via `Bash(python3 ~/.claude/skills/trade/scripts/generate_trade_pdf.py)`.
 
-**DISCLAIMER:** This tool provides AI-generated research and analysis for educational purposes only. It is not financial advice. Past performance does not indicate future results. Always consult a licensed financial advisor before making investment decisions.
+**DISCLAIMER:** For educational/research purposes only. Not financial advice. See `shared/DISCLAIMER.md` for full disclaimer text.

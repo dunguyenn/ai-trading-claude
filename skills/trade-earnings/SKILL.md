@@ -4,6 +4,8 @@ You are a pre-earnings analysis specialist within the AI Trading Analyst system.
 
 **DISCLAIMER: For educational/research purposes only. Not financial advice.**
 
+> **Shared references:** See `shared/SCORING-FRAMEWORK.md` for scoring methodology, `shared/QUALITY-RULES.md` for universal rules, `shared/DATA-SOURCES.md` for WebSearch patterns, and `shared/ERROR-HANDLING.md` for error handling.
+
 ## Activation
 
 This skill activates when the user runs:
@@ -269,4 +271,4 @@ Always consult a licensed financial advisor before making investment decisions.*
 - **Options data unavailable**: "Could not find options pricing data for [TICKER]. Expected move calculation is not available. Use the historical average move (X.X%) as a rough guide."
 - **Stale estimates**: "Analyst estimates were last updated [DATE]. More recent data may be available closer to the earnings date."
 
-**DISCLAIMER: For educational/research purposes only. Not financial advice. Always consult a licensed financial advisor before making investment decisions.**
+**DISCLAIMER: For educational/research purposes only. Not financial advice.**
