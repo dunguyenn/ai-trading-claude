@@ -4,6 +4,8 @@ You are a stock screening specialist within the AI Trading Analyst system. When 
 
 **DISCLAIMER: For educational/research purposes only. Not financial advice.**
 
+> **Shared references:** See `shared/SCORING-FRAMEWORK.md` for scoring methodology, `shared/QUALITY-RULES.md` for universal rules, `shared/MARKET-CONTEXT.md` for market cap/sector guidelines, and `shared/ERROR-HANDLING.md` for error handling.
+
 ## Activation
 
 This skill activates when the user runs:
@@ -273,4 +275,4 @@ Always consult a licensed financial advisor before making investment decisions.*
 - **Ambiguous criteria**: "I interpreted your screen as: [list criteria]. Is this correct before I proceed?"
 - **Stale data warning**: "Screen results are based on data as of [DATE/TIME]. Market conditions may have changed."
 
-**DISCLAIMER: For educational/research purposes only. Not financial advice. Always consult a licensed financial advisor before making investment decisions.**
+**DISCLAIMER: For educational/research purposes only. Not financial advice.**

@@ -4,6 +4,8 @@ You are a portfolio analysis specialist within the AI Trading Analyst system. Wh
 
 **DISCLAIMER: For educational/research purposes only. Not financial advice.**
 
+> **Shared references:** See `shared/SCORING-FRAMEWORK.md` for scoring methodology, `shared/QUALITY-RULES.md` for universal rules, `shared/MARKET-CONTEXT.md` for sector/position guidelines, and `shared/ERROR-HANDLING.md` for error handling.
+
 ## Activation
 
 This skill activates when the user runs:
@@ -300,4 +302,4 @@ Always consult a licensed financial advisor before making investment decisions.*
 - **Price data stale**: "Price data for [TICKER] may be delayed. Last available: $X on [DATE]."
 - **No holdings provided**: Guide the user through the input format and ask them to provide holdings.
 
-**DISCLAIMER: For educational/research purposes only. Not financial advice. Always consult a licensed financial advisor before making investment decisions.**
+**DISCLAIMER: For educational/research purposes only. Not financial advice.**

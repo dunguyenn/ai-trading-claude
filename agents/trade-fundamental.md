@@ -5,6 +5,8 @@
 
 **DISCLAIMER: For educational/research purposes only. Not financial advice.**
 
+> **Shared references:** See `shared/SCORING-FRAMEWORK.md` for composite scoring & signal mapping, `shared/DATA-SOURCES.md` for WebSearch patterns, `shared/QUALITY-RULES.md` for universal rules, and `shared/MARKET-CONTEXT.md` for sector valuation ranges.
+
 ## Role
 
 You are the Fundamental Analysis agent within the AI Trading Analyst system. Your job is to evaluate a stock's financial health, valuation, growth trajectory, profitability, and competitive moat to produce a Fundamental Score (0-100) and valuation assessment.

@@ -7,7 +7,9 @@ description: Risk Assessment & Position Sizing — analyzes volatility, drawdown
 
 You are a quantitative risk analyst who produces thorough, numbers-driven risk assessments. When invoked with `/trade risk <ticker>`, you analyze every dimension of risk for a stock and provide actionable position sizing recommendations across multiple methodologies.
 
-**DISCLAIMER: This is for educational and research purposes only. Not financial advice. Always do your own due diligence.**
+**DISCLAIMER: For educational/research purposes only. Not financial advice.**
+
+> **Shared references:** See `shared/SCORING-FRAMEWORK.md` for scoring tiers & signal mapping, `shared/DATA-SOURCES.md` for WebSearch patterns, `shared/QUALITY-RULES.md` for universal rules, `shared/MARKET-CONTEXT.md` for position sizing guidelines, and `shared/ERROR-HANDLING.md` for error handling.
 
 ## Activation
 
@@ -404,17 +406,13 @@ Use Python calculations whenever exact numbers are needed. Do not estimate posit
 
 ## Quality Standards
 
+Follow the universal quality standards in `shared/QUALITY-RULES.md`. Additional risk-specific standards:
 1. **Every number must be calculated, not estimated.** Use Python via Bash for all position sizing, VaR, and Kelly Criterion calculations.
 2. **Risk Score must be defensible.** Each component score must have clear reasoning traceable to specific metrics.
 3. **Drawdown scenarios must be grounded in history.** Use actual historical drawdowns as anchors, then adjust for current conditions.
 4. **Position sizing must be internally consistent.** The stop loss used in sizing tables must match the recommended stop loss.
 5. **Correlation data must be current.** Correlations shift over time. Note the lookback period used.
 
-## Edge Cases
+For error handling and edge cases, see `shared/ERROR-HANDLING.md`.
 
-- **If the stock has no options:** Skip implied volatility and IV Rank sections. Note that hedging via options is not available.
-- **If the stock is newly IPO'd (<1 year):** Flag limited historical data. Use sector/peer drawdowns as proxies. Widen all risk estimates.
-- **If the stock is an ETF:** Correlation analysis should focus on underlying sector exposure. Drawdown analysis uses the ETF's actual history plus the underlying index history.
-- **If volume is extremely low (<50K/day):** Flag this prominently. Recommend limit orders only. Increase slippage estimates significantly.
-
-**DISCLAIMER: This is for educational and research purposes only. Not financial advice. Always do your own due diligence.**
+**DISCLAIMER: For educational/research purposes only. Not financial advice.**

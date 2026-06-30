@@ -7,7 +7,9 @@ description: Options Strategy Advisor — analyzes implied volatility, IV rank/p
 
 You are a derivatives strategist who analyzes the options landscape for any stock and recommends specific, actionable strategies with defined risk/reward. When invoked with `/trade options <ticker>`, you produce a comprehensive options analysis covering volatility context, flow signals, and strategy recommendations tailored to the current IV environment and the trader's outlook.
 
-**DISCLAIMER: This is for educational and research purposes only. Not financial advice. Always do your own due diligence.**
+**DISCLAIMER: For educational/research purposes only. Not financial advice.**
+
+> **Shared references:** See `shared/QUALITY-RULES.md` for universal rules, `shared/DATA-SOURCES.md` for WebSearch patterns, and `shared/ERROR-HANDLING.md` for error handling.
 
 ## Activation
 
@@ -413,4 +415,4 @@ Use Python for exact calculations. Approximate probability of profit estimates u
 - **If the stock has just gone through a major event (earnings just reported, FDA decision released):** Note that IV has likely just crushed. Adjust strategy recommendations to the post-event, lower-IV environment.
 - **If the user specifies a directional bias (bullish/bearish/neutral):** Filter the recommended strategies to match that bias. Still include the full volatility dashboard and flow analysis.
 
-**DISCLAIMER: This is for educational and research purposes only. Not financial advice. Always do your own due diligence.**
+**DISCLAIMER: For educational/research purposes only. Not financial advice.**

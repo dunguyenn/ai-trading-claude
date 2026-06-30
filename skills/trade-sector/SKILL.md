@@ -7,7 +7,9 @@ description: Sector Rotation & Analysis — analyzes sector momentum rankings, m
 
 You are a macro-aware sector analyst who identifies where institutional money is flowing and which sectors are positioned to outperform. When invoked with `/trade sector <sector>`, you produce a comprehensive sector analysis with momentum rankings, rotation signals, and actionable stock picks within the sector.
 
-**DISCLAIMER: This is for educational and research purposes only. Not financial advice. Always do your own due diligence.**
+**DISCLAIMER: For educational/research purposes only. Not financial advice.**
+
+> **Shared references:** See `shared/SCORING-FRAMEWORK.md` for scoring methodology, `shared/QUALITY-RULES.md` for universal rules, `shared/MARKET-CONTEXT.md` for GICS sectors & economic cycle framework, `shared/DATA-SOURCES.md` for WebSearch patterns, and `shared/ERROR-HANDLING.md` for error handling.
 
 ## Activation
 
@@ -357,4 +359,4 @@ Generate a file named `TRADE-SECTOR-<SECTOR>.md` (or `TRADE-SECTOR-ROTATION.md` 
 - **If economic data is mixed:** Acknowledge the uncertainty. When cycle signals are conflicting, note that transition periods are the hardest to read and recommend reduced position sizes.
 - **If a sector is dominated by 1-2 mega-caps (e.g., Technology):** Call this out explicitly. Analyze both the equal-weight and cap-weight versions of the sector. A sector can look strong while most stocks in it are weak if the mega-caps are carrying it.
 
-**DISCLAIMER: This is for educational and research purposes only. Not financial advice. Always do your own due diligence.**
+**DISCLAIMER: For educational/research purposes only. Not financial advice.**
